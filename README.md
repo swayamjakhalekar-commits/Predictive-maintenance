@@ -13,7 +13,7 @@ A Python-based predictive maintenance tool that analyzes real NASA C-MAPSS turbo
 
 ## The Problem
 
-Unplanned machine downtime costs the global manufacturing industry an estimated **$50 billion annually**. Sensors on industrial equipment collect vast amounts of data, but most factories still operate reactively — fixing machines *after* they break. Predictive maintenance aims to detect anomalies *before* failure occurs, enabling planned interventions that reduce downtime, costs, and safety risks.
+Unplanned machine downtime costs the global manufacturing industry an estimated **$50 billion annually**. Sensors on industrial equipment collect vast amounts of data, but most factories still operate reactively; fixing machines **after** they break. Predictive maintenance aims to detect anomalies **before** failure occurs, enabling planned interventions that reduce downtime, costs, and safety risks.
 
 This project implements a complete predictive maintenance pipeline: from raw sensor data to actionable alerts and automated reports.
 
