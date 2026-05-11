@@ -71,7 +71,7 @@ python main.py --engine 42 --output reports/engine_42_report.html
 
 **NASA C-MAPSS Turbofan Engine Degradation Simulation Dataset**
 
-- **Source**: [NASA Prognostics Data Repository](https://data.nasa.gov/Aerospace/CMAPSS-Jet-Engine-Simulated-Data/ff5v-kuh6/about_data)
+- **Source**: [NASA Prognostics Data Repository](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data/resource/5224bcd1-ad61-490b-93b9-2817288accb8)
 - **Subset**: FD001 (single operating condition, single fault mode)
 - **Engines**: 100 run-to-failure simulations
 - **Sensors**: 21 sensor channels per engine per cycle
@@ -98,20 +98,50 @@ cd Predictive-maintenance
 pip install -r requirements.txt
 ```
 
-Download the [NASA C-MAPSS dataset](https://data.nasa.gov/Aerospace/CMAPSS-Jet-Engine-Simulated-Data/ff5v-kuh6/about_data) and place `train_FD001.txt` and `RUL_FD001.txt` in the `data/` folder.
+Download the [NASA C-MAPSS dataset](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data/resource/5224bcd1-ad61-490b-93b9-2817288accb8) and place `train_FD001.txt` and `RUL_FD001.txt` in the `data/` folder.
 
 ### Generate a Report
 
+The dataset contains **100 engines** (ID 1 to 100). You can analyze any engine by changing the `--engine` flag:
+
 ```bash
-# Analyze any engine (1-100) and generate an HTML report
+# Analyze Engine 42
 python main.py --engine 42 --output reports/engine_42_report.html
 
-# Use defaults (engine 1)
+# Analyze Engine 1 (default if no engine specified)
 python main.py
 
-# Specify custom data path
-python main.py --engine 10 --data data/train_FD001.txt --output reports/engine_10_report.html
+# Analyze Engine 50 and save the report
+python main.py --engine 50 --output reports/engine_50_report.html
+
+# Analyze Engine 70 (shortest-lived engine)
+python main.py --engine 70 --output reports/engine_70_report.html
+
+# Analyze Engine 20 (longest-lived engine)
+python main.py --engine 20 --output reports/engine_20_report.html
 ```
+
+Each report is a standalone HTML file — open it in any browser. No server or internet needed.
+
+### CLI Options
+
+| Flag | Description | Default |
+|------|-------------|---------|
+| `--engine` | Engine ID to analyze (1-100) | 1 |
+| `--data` | Path to training data file | `data/train_FD001.txt` |
+| `--output` | Output HTML report path | `reports/engine_{id}_report.html` |
+
+### Try Different Engines
+
+Each engine has a different lifetime and degradation pattern. Here are some interesting ones to compare:
+
+| Engine | Lifetime | Why It's Interesting |
+|--------|----------|---------------------|
+| Engine 1 | 192 cycles | Good baseline example |
+| Engine 20 | 234 cycles | One of the longest-lived engines |
+| Engine 42 | 196 cycles | Mid-range lifecycle |
+| Engine 70 | 137 cycles | One of the shortest-lived, degrades fast |
+| Engine 100 | 200 cycles | Last engine in the dataset |
 
 ---
 
