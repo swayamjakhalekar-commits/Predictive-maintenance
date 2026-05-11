@@ -42,7 +42,7 @@ def add_rul_column(df):
     - ...
     - Cycle 192: RUL = 0  (failure!)
     """
-    # Find the max cycle for each engine (= when it failed)
+    # Find the max cycle for each engine 
     max_cycles = df.groupby('engine_id')['cycle'].max()
 
     # Merge back and calculate RUL

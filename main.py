@@ -17,32 +17,32 @@ def main():
                         help='Path to training data file')
     parser.add_argument('--output', type=str, default=None,
                         help='Output HTML report path')
-    
+
     args = parser.parse_args()
-    
+
     if args.output is None:
         args.output = f'reports/engine_{args.engine}_report.html'
-    
+
     print(f"\nAnalyzing Engine {args.engine}...")
     print("=" * 50)
-    
+
     # Pipeline
     print("\n[1/4] Loading data...")
     df = load_train_data(args.data)
     df = add_rul_column(df)
-    
+
     print("[2/4] Engineering features...")
     df = build_features(df)
-    
+
     print("[3/4] Detecting anomalies...")
     df = detect_anomalies(df)
     get_alert_summary(df)
-    
+
     print("[4/4] Estimating RUL...")
     rul_result = estimate_rul(df, args.engine)
     print(f"  Estimated RUL: {rul_result['estimated_rul']} cycles")
     print(f"  Current Health: {rul_result['current_health']}")
-    
+
     # Generate report
     generate_report(df, args.engine, rul_result, args.output)
     print(f"\nDone! Open {args.output} in your browser.")

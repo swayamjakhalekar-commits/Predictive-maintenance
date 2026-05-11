@@ -49,7 +49,7 @@ def add_rate_of_change(df):
     Add rate of change (derivative) for each useful sensor.
     
     A sudden increase in rate of change = degradation accelerating.
-    This is like checking: "is this sensor changing faster than before?"
+    To check: "is this sensor changing faster than before?"
     """
     useful_sensors = get_useful_sensors(df)
     
@@ -72,8 +72,6 @@ def compute_health_index(df):
     2. Average all normalized sensors → single degradation score
     3. Invert and scale to 0-100 (100 = healthy, 0 = about to fail)
     
-    This is a simple but effective approach used in real condition
-    monitoring systems.
     """
     useful_sensors = get_useful_sensors(df)
     
